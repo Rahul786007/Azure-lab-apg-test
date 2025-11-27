@@ -1,0 +1,13 @@
+trigger:
+  branches:
+    include: [ "main", "lab" ]
+
+stages:
+  - stage: DeployLab
+    jobs:
+      - template: pipelines/deploy-template.yml
+        parameters:
+          environment: "lab"
+          serviceConnection: "LAB-AZURE-SC"
+          resourceGroup: "rg-appgw-lab"
+          paramsFile: "infrastructure/bicep/parameters/parameters-lab.json"
